@@ -1,0 +1,68 @@
+body {
+    background: #FCE4EC;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+    overflow: hidden;
+}
+
+#game-container { text-align: center; width: 100%; }
+
+.balloon-title {
+    color: #FF80AB;
+    font-size: clamp(30px, 8vw, 50px);
+    text-shadow: 2px 2px white, 4px 4px #F8BBD0;
+    margin: 10px 0;
+}
+
+.stats-bar {
+    background: white;
+    padding: 8px 20px;
+    border-radius: 50px;
+    margin-bottom: 15px;
+    display: inline-block;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    color: #AD1457;
+}
+
+#desk {
+    width: 320px;
+    height: 380px;
+    background: white;
+    border-radius: 30px;
+    padding: 20px;
+    box-shadow: 0 10px 0 #EEE, 0 20px 40px rgba(0,0,0,0.1);
+    margin: 0 auto;
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Layout Types */
+.layout-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.layout-fridge { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+.layout-scatter { position: relative; height: 280px; width: 100%; }
+
+/* Item Types */
+.item { 
+    width: 60px; 
+    height: 60px; 
+    cursor: pointer; 
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    box-shadow: 0 4px 0 rgba(0,0,0,0.1); 
+}
+
+.type-bubble { border-radius: 50%; }
+.type-bottle { width: 40px; height: 80px; border-radius: 10px 10px 5px 5px; }
+.type-sticker { border-radius: 5px; transform: rotate(-5deg); }
+
+/* Clicked State */
+.done { opacity: 0.3; pointer-events: none; transform: scale(0.8) !important; }
+.done.type-sticker { transform: translateY(-60px) rotate(25deg) !important; opacity: 0; }
+
+/* Scrollbar Style */
+#desk::-webkit-scrollbar { width: 6px; }
+#desk::-webkit-scrollbar-thumb { background: #F8BBD0; border-radius: 10px; }
